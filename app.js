@@ -1,4 +1,4 @@
-// Sends the email to Kit, then opens the downloads page.
+// Sends the email to Kit, then opens the Higgsfield step, then the downloads.
 document.querySelectorAll('form.join').forEach(function (f) {
   f.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -7,14 +7,14 @@ document.querySelectorAll('form.join').forEach(function (f) {
     fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d.status === 'success') { location.href = 'get/'; return; }
+        if (d.status === 'success') { location.href = 'start/'; return; }
         if (d.status === 'quarantined' && d.url) {
           f.style.display = 'none';
           m.innerHTML = '';
           var a = document.createElement('a');
           a.className = 'btn'; a.href = d.url; a.target = '_blank'; a.rel = 'noopener';
           a.textContent = "Tick the box to show you're human";
-          a.addEventListener('click', function () { setTimeout(function () { location.href = 'get/'; }, 800); });
+          a.addEventListener('click', function () { setTimeout(function () { location.href = 'start/'; }, 800); });
           m.appendChild(document.createTextNode('One last step, then your skills open here.'));
           m.appendChild(a); return;
         }
